@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本語 擬音語・擬態語 100｜Japanese Onomatopoeia 100</title>
+<meta name="description" content="100 common Japanese onomatopoeia in 8 categories, with pictures, romaji, example sentences, English and Traditional Chinese meanings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23f97316'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E9%9F%B3%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#253044; --muted:#64748b; --bg:#fff8ef; --card:#ffffff;
+    --orange:#f97316; --line:#f1e2cf;
+    --pink:#ffe4ec; --pink-d:#db2777;
+    --rose:#ffe4e6; --rose-d:#e11d48;
+    --blue:#dbeafe; --blue-d:#2563eb;
+    --amber:#fef3c7; --amber-d:#b45309;
+    --violet:#ede9fe; --violet-d:#7c3aed;
+    --green:#dcfce7; --green-d:#15803d;
+    --cyan:#cffafe; --cyan-d:#0e7490;
+    --teal:#ccfbf1; --teal-d:#0f766e;
+    --radius:16px;
+    --toc-w:232px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); background:var(--bg); overflow:hidden;
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+  }
+  /* ---------- layout: fixed left TOC | divider | scrolling right pane ---------- */
+  /* The page itself never scrolls: only <main> (right) and, if needed, the TOC do. */
+  .layout{display:flex;height:100vh;height:100dvh;width:100%;overflow:hidden}
+  .toc{flex:0 0 var(--toc-w);width:var(--toc-w);height:100%;
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+    padding:26px 14px;background:#fff2df;border-right:2px solid #f0c48f}
+  .toc-title{font-weight:900;font-size:.82rem;letter-spacing:.02em;color:#ea580c;margin:0 0 10px 8px;line-height:1.45;white-space:nowrap}
+  .toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .toc-link{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);
+    font-weight:700;font-size:.98rem;padding:9px 12px;border-radius:12px;border:1.5px solid transparent;
+    transition:background .15s,border-color .15s}
+  .toc-link:hover{background:#fff;border-color:var(--line)}
+  .toc-link:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .toc-link.active{background:#fff1e0;border-color:#fdba74;color:#c2410c}
+  .toc-icon{font-size:1.15rem;line-height:1}
+  .toc-name{flex:1;min-width:0}
+  .toc-count{background:#fff;border:1.5px solid var(--line);border-radius:999px;
+    padding:0 9px;font-weight:800;color:var(--muted);font-size:.8rem}
+  .toc-link.active .toc-count{background:var(--orange);border-color:var(--orange);color:#fff}
+  main{flex:1;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .main-inner{max-width:1080px;margin:0 auto;padding:0 22px 48px}
+  header{text-align:center;padding:22px 16px 4px}
+  .badge{display:inline-block;background:var(--orange);color:#fff;font-weight:800;
+    padding:5px 14px;border-radius:999px;font-size:.85rem;letter-spacing:.04em}
+  h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.3em 0 .12em;line-height:1.2}
+  .subtitle{color:var(--muted);font-size:clamp(.92rem,2.2vw,1.05rem);margin:0}
+  .subtitle span{white-space:nowrap}
+  .howto{max-width:760px;margin:14px auto 2px;background:#fff;border:2px dashed #fdba74;
+    border-radius:var(--radius);padding:10px 16px;text-align:center;font-size:.92rem}
+  .howto strong{color:#ea580c}
+  section{margin-top:28px;scroll-margin-top:18px}
+  .sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 2px 12px}
+  .sec-icon{font-size:1.5rem;line-height:1}
+  h2{font-size:clamp(1.25rem,3vw,1.45rem);margin:0}
+  .sec-en{color:var(--muted);font-weight:700;font-size:.95rem}
+  .count{margin-left:auto;background:#fff;border:1.5px solid var(--line);
+    border-radius:999px;padding:2px 12px;font-weight:800;color:var(--muted);font-size:.85rem}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 3px 12px rgba(120,72,20,.07)}
+  .pic{min-height:88px;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:10px 8px 6px;position:relative}
+  .pic .emoji{font-size:clamp(2.2rem,5vw,2.9rem);line-height:1.1;letter-spacing:.02em;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.14))}
+  .theme-feel .pic{background:linear-gradient(160deg,var(--pink),#fff1f5)}
+  .theme-body .pic{background:linear-gradient(160deg,var(--rose),#fff1f2)}
+  .theme-weather .pic{background:linear-gradient(160deg,var(--blue),#eff6ff)}
+  .theme-food .pic{background:linear-gradient(160deg,var(--amber),#fffbeb)}
+  .theme-sound .pic{background:linear-gradient(160deg,var(--violet),#f5f3ff)}
+  .theme-move .pic{background:linear-gradient(160deg,var(--green),#f0fdf4)}
+  .theme-look .pic{background:linear-gradient(160deg,var(--cyan),#ecfeff)}
+  .theme-talk .pic{background:linear-gradient(160deg,var(--teal),#f0fdfa)}
+  .body{padding:4px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .word{font-size:1.6rem;font-weight:900;letter-spacing:.03em;line-height:1.2;text-align:center;margin:2px 0 0}
+  .theme-feel .word{color:var(--pink-d)} .theme-body .word{color:var(--rose-d)}
+  .theme-weather .word{color:var(--blue-d)} .theme-food .word{color:var(--amber-d)}
+  .theme-sound .word{color:var(--violet-d)} .theme-move .word{color:var(--green-d)}
+  .theme-look .word{color:var(--cyan-d)} .theme-talk .word{color:var(--teal-d)}
+  .romaji{text-align:center;color:var(--muted);font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;font-size:.78rem;margin:0}
+  .example{background:#fffaf2;border:1.5px solid var(--line);border-radius:12px;
+    padding:7px 10px;font-size:.95rem;font-weight:700;text-align:center;margin:4px 0 1px}
+  .meaning{margin:0;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+  .meaning .lang{display:inline-block;font-weight:900;font-size:.68rem;letter-spacing:.06em;
+    border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:2px;color:#fff;background:#94a3b8}
+  .meaning.tc .lang{background:#0f766e}
+  footer{text-align:center;color:var(--muted);margin-top:36px;font-size:.9rem}
+  @media (max-width:900px){
+    :root{--toc-w:214px}
+    .toc{padding:22px 10px}
+    .toc-title{margin-left:4px}
+    .toc-link{font-size:.9rem;padding:8px;gap:6px}
+    .toc-count{padding:0 7px}
+    .main-inner{padding:0 18px 44px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  /* ---------- phone: fixed top TOC bar + scrolling content below ---------- */
+  @media (max-width:767px){
+    .layout{flex-direction:column}
+    .toc{flex:0 0 auto;width:auto;height:auto;min-width:0;overflow:visible;
+      padding:8px 12px;background:#fff2df;
+      border-right:none;border-bottom:2px solid #f0c48f}
+    .toc-title{display:none}
+    .toc ul{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .toc ul::-webkit-scrollbar{display:none}
+    .toc li{flex:0 0 auto}
+    .toc-link{padding:6px 10px;font-size:.9rem;background:#fff;border-color:var(--line);white-space:nowrap}
+    .toc-name{flex:none}
+    .main-inner{padding:0 12px 44px}
+    header{padding:20px 4px 4px}
+    section{scroll-margin-top:14px}
+    .grid{grid-template-columns:1fr}
+    .pic{min-height:100px}
+    .pic .emoji{font-size:3rem}
+    .word{font-size:1.75rem}
+  }
+  @media print{
+    @page{margin:10mm}
+    html,body{height:auto}
+    body{background:#fff;overflow:visible}
+    .toc{display:none}
+    .layout{height:auto;display:block;overflow:visible}
+    main{height:auto;overflow:visible}
+    .main-inner{max-width:none;padding:0}
+    header{padding:4px 8px 0}
+    h1{font-size:1.9rem;margin:.2em 0 .1em}
+    .howto{border-color:#ccc;margin-top:10px;padding:8px 12px;font-size:.88rem}
+    section{margin-top:18px;break-inside:auto}
+    .sec-head{margin-bottom:9px;break-after:avoid}
+    .sec-icon{font-size:1.4rem}
+    h2{font-size:1.25rem}
+    .card{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+    .grid{grid-template-columns:repeat(4,1fr);gap:9px}
+    .pic{min-height:76px;padding:7px 6px 4px}
+    .pic .emoji{font-size:2.35rem}
+    .word{font-size:1.32rem}
+    .romaji{font-size:.72rem}
+    .body{padding:3px 9px 10px;gap:5px}
+    .example{font-size:.84rem;padding:6px 8px;margin:3px 0 1px}
+    .meaning{font-size:.78rem;line-height:1.4}
+    footer{margin-top:20px;font-size:.82rem}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="目次">
+  <p class="toc-title">目次 ｜ CONTENTS ｜ 目錄</p>
+  <ul>
+      <li><a class="toc-link" href="#sec-feel"><span class="toc-icon" aria-hidden="true">💗</span><span class="toc-name">感情・気持ち</span><span class="toc-count">14</span></a></li>
+      <li><a class="toc-link" href="#sec-body"><span class="toc-icon" aria-hidden="true">🤒</span><span class="toc-name">体の状態</span><span class="toc-count">12</span></a></li>
+      <li><a class="toc-link" href="#sec-weather"><span class="toc-icon" aria-hidden="true">🌧️</span><span class="toc-name">天気・自然</span><span class="toc-count">12</span></a></li>
+      <li><a class="toc-link" href="#sec-food"><span class="toc-icon" aria-hidden="true">🍰</span><span class="toc-name">食べ物・食感</span><span class="toc-count">14</span></a></li>
+      <li><a class="toc-link" href="#sec-sound"><span class="toc-icon" aria-hidden="true">🔊</span><span class="toc-name">音</span><span class="toc-count">12</span></a></li>
+      <li><a class="toc-link" href="#sec-move"><span class="toc-icon" aria-hidden="true">🏃</span><span class="toc-name">動き・様子</span><span class="toc-count">12</span></a></li>
+      <li><a class="toc-link" href="#sec-look"><span class="toc-icon" aria-hidden="true">✨</span><span class="toc-name">光・見た目・手ざわり</span><span class="toc-count">12</span></a></li>
+      <li><a class="toc-link" href="#sec-talk"><span class="toc-icon" aria-hidden="true">💬</span><span class="toc-name">話し方・態度</span><span class="toc-count">12</span></a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<div class="main-inner">
+<header>
+  <span class="badge">にほんご ・ 100</span>
+  <h1>擬音語・擬態語 100</h1>
+  <p class="subtitle"><span>Japanese Onomatopoeia Chart</span> ｜ <span>日語擬聲詞・擬態詞圖表</span></p>
+  <p class="howto">🖼️ <strong>絵を見て</strong>、声に出して読んでみましょう。目次からジャンプできます。<br>
+  Look at the picture, then say it out loud. ｜ 先看圖片，再大聲唸出來吧。</p>
+</header>
+
+<!-- ============ 感情・気持ち ============ -->
+<section id="sec-feel" aria-labelledby="h-feel">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">💗</span>
+    <h2 id="h-feel">感情・気持ち</h2>
+    <span class="sec-en">Feelings ｜ 感情・心情</span>
+    <span class="count">14</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Heart pounding, nervous face">💓😳</span></div>
+      <div class="body">
+        <h3 class="word">どきどき</h3>
+        <p class="romaji">dokidoki</p>
+        <p class="example">発表の前で、どきどきしています。</p>
+        <p class="meaning"><span class="lang">EN</span>My heart is pounding; I feel nervous / excited.</p>
+        <p class="meaning tc"><span class="lang">繁</span>心跳得很快；很緊張／很興奮。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Smiling happily">😊🌸</span></div>
+      <div class="body">
+        <h3 class="word">にこにこ</h3>
+        <p class="romaji">nikoniko</p>
+        <p class="example">彼女はいつもにこにこしています。</p>
+        <p class="meaning"><span class="lang">EN</span>She is always smiling happily.</p>
+        <p class="meaning tc"><span class="lang">繁</span>她總是笑得很開心。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Crying quietly">😢💧</span></div>
+      <div class="body">
+        <h3 class="word">しくしく</h3>
+        <p class="romaji">shikushiku</p>
+        <p class="example">しくしく泣いています。</p>
+        <p class="meaning"><span class="lang">EN</span>Crying quietly; sobbing softly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>低聲啜泣。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Restless and unable to sit still">😬👀</span></div>
+      <div class="body">
+        <h3 class="word">そわそわ</h3>
+        <p class="romaji">sowasowa</p>
+        <p class="example">試験の前で、そわそわしています。</p>
+        <p class="meaning"><span class="lang">EN</span>I feel restless before the exam.</p>
+        <p class="meaning tc"><span class="lang">繁</span>考試前坐立不安，靜不下來。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Excited with anticipation">🤩🎉</span></div>
+      <div class="body">
+        <h3 class="word">わくわく</h3>
+        <p class="romaji">wakuwaku</p>
+        <p class="example">旅行が楽しみで、わくわくしています。</p>
+        <p class="meaning"><span class="lang">EN</span>I am excited and looking forward to the trip.</p>
+        <p class="meaning tc"><span class="lang">繁</span>很期待旅行，心情很興奮。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Cheerful and buoyant">🥳🎈</span></div>
+      <div class="body">
+        <h3 class="word">うきうき</h3>
+        <p class="romaji">ukiuki</p>
+        <p class="example">うれしい知らせを聞いて、うきうきしています。</p>
+        <p class="meaning"><span class="lang">EN</span>I feel cheerful after hearing the happy news.</p>
+        <p class="meaning tc"><span class="lang">繁</span>聽到好消息，心情輕快雀躍。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Irritated and frustrated">😤💢</span></div>
+      <div class="body">
+        <h3 class="word">いらいら</h3>
+        <p class="romaji">iraira</p>
+        <p class="example">電車が遅れて、いらいらしています。</p>
+        <p class="meaning"><span class="lang">EN</span>I am irritated because the train is late.</p>
+        <p class="meaning tc"><span class="lang">繁</span>電車誤點，讓人很煩躁。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Huffing with anger">😡💨</span></div>
+      <div class="body">
+        <h3 class="word">ぷんぷん</h3>
+        <p class="romaji">punpun</p>
+        <p class="example">彼はぷんぷん怒って帰りました。</p>
+        <p class="meaning"><span class="lang">EN</span>He went home huffing with anger.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他氣呼呼地回家了。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Anxious, on edge with suspense">😰🎢</span></div>
+      <div class="body">
+        <h3 class="word">はらはら</h3>
+        <p class="romaji">harahara</p>
+        <p class="example">試合を見て、はらはらしました。</p>
+        <p class="meaning"><span class="lang">EN</span>Watching the game kept me on edge.</p>
+        <p class="meaning tc"><span class="lang">繁</span>看比賽看得提心吊膽。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Relieved">😌🍵</span></div>
+      <div class="body">
+        <h3 class="word">ほっと</h3>
+        <p class="romaji">hotto</p>
+        <p class="example">無事に着いて、ほっとしました。</p>
+        <p class="meaning"><span class="lang">EN</span>I felt relieved to arrive safely.</p>
+        <p class="meaning tc"><span class="lang">繁</span>平安抵達，鬆了一口氣。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Disappointed">😞☔</span></div>
+      <div class="body">
+        <h3 class="word">がっかり</h3>
+        <p class="romaji">gakkari</p>
+        <p class="example">雨で試合が中止になって、がっかりしました。</p>
+        <p class="meaning"><span class="lang">EN</span>I was disappointed that the game was cancelled because of rain.</p>
+        <p class="meaning tc"><span class="lang">繁</span>比賽因雨取消，讓人很失望。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Surprised, startled">😲⚡</span></div>
+      <div class="body">
+        <h3 class="word">びっくり</h3>
+        <p class="romaji">bikkuri</p>
+        <p class="example">大きな音にびっくりしました。</p>
+        <p class="meaning"><span class="lang">EN</span>I was startled by the loud noise.</p>
+        <p class="meaning tc"><span class="lang">繁</span>被很大的聲音嚇了一跳。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Refreshed, clear-headed">😌🌿</span></div>
+      <div class="body">
+        <h3 class="word">すっきり</h3>
+        <p class="romaji">sukkiri</p>
+        <p class="example">シャワーを浴びて、すっきりしました。</p>
+        <p class="meaning"><span class="lang">EN</span>I feel refreshed after taking a shower.</p>
+        <p class="meaning tc"><span class="lang">繁</span>洗完澡後覺得神清氣爽。</p>
+      </div>
+    </article>
+    <article class="card theme-feel">
+      <div class="pic"><span class="emoji" role="img" aria-label="Fed up">😩🔁</span></div>
+      <div class="body">
+        <h3 class="word">うんざり</h3>
+        <p class="romaji">unzari</p>
+        <p class="example">同じ話を聞くのは、もううんざりです。</p>
+        <p class="meaning"><span class="lang">EN</span>I am fed up with hearing the same story.</p>
+        <p class="meaning tc"><span class="lang">繁</span>聽同樣的話已經聽膩了。</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ============ 体の状態 ============ -->
+<section id="sec-body" aria-labelledby="h-body">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">🤒</span>
+    <h2 id="h-body">体の状態</h2>
+    <span class="sec-en">Body &amp; Health ｜ 身體狀態</span>
+    <span class="count">12</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Hungry person with an empty plate">🍽️😩</span></div>
+      <div class="body">
+        <h3 class="word">ぺこぺこ</h3>
+        <p class="romaji">pekopeko</p>
+        <p class="example">おなかがぺこぺこです。</p>
+        <p class="meaning"><span class="lang">EN</span>I am very hungry / starving.</p>
+        <p class="meaning tc"><span class="lang">繁</span>肚子餓扁了。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Sleeping soundly">😴💤</span></div>
+      <div class="body">
+        <h3 class="word">ぐっすり</h3>
+        <p class="romaji">gussuri</p>
+        <p class="example">昨夜はぐっすり眠れました。</p>
+        <p class="meaning"><span class="lang">EN</span>I slept soundly last night.</p>
+        <p class="meaning tc"><span class="lang">繁</span>昨晚睡得很熟。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Completely exhausted">🥵🏃</span></div>
+      <div class="body">
+        <h3 class="word">へとへと</h3>
+        <p class="romaji">hetoheto</p>
+        <p class="example">一日中歩いて、へとへとです。</p>
+        <p class="meaning"><span class="lang">EN</span>I am exhausted after walking all day.</p>
+        <p class="meaning tc"><span class="lang">繁</span>走了一整天，累壞了。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Dizzy and unsteady">😵‍💫🌀</span></div>
+      <div class="body">
+        <h3 class="word">ふらふら</h3>
+        <p class="romaji">furafura</p>
+        <p class="example">熱があって、ふらふらします。</p>
+        <p class="meaning"><span class="lang">EN</span>I have a fever and feel dizzy and unsteady.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我發燒了，頭暈站不穩。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Throbbing pain">🤕⚡</span></div>
+      <div class="body">
+        <h3 class="word">ずきずき</h3>
+        <p class="romaji">zukizuki</p>
+        <p class="example">歯がずきずき痛みます。</p>
+        <p class="meaning"><span class="lang">EN</span>My tooth is throbbing with pain.</p>
+        <p class="meaning tc"><span class="lang">繁</span>牙齒一陣一陣地抽痛。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Stinging, burning pain">🌶️👅</span></div>
+      <div class="body">
+        <h3 class="word">ひりひり</h3>
+        <p class="romaji">hirihiri</p>
+        <p class="example">辛いものを食べて、口がひりひりします。</p>
+        <p class="meaning"><span class="lang">EN</span>My mouth is stinging from the spicy food.</p>
+        <p class="meaning tc"><span class="lang">繁</span>吃了辣的東西，嘴巴辣得刺痛。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Itchy, tickly feeling">🦶😖</span></div>
+      <div class="body">
+        <h3 class="word">むずむず</h3>
+        <p class="romaji">muzumuzu</p>
+        <p class="example">足がむずむずして、眠れません。</p>
+        <p class="meaning"><span class="lang">EN</span>My feet feel itchy and I cannot sleep.</p>
+        <p class="meaning tc"><span class="lang">繁</span>腳癢癢的，睡不著。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Coughing hard">🤧😷</span></div>
+      <div class="body">
+        <h3 class="word">げほげほ</h3>
+        <p class="romaji">gehogeho</p>
+        <p class="example">風邪を引いて、げほげほ咳をしています。</p>
+        <p class="meaning"><span class="lang">EN</span>I have a cold and keep coughing hard.</p>
+        <p class="meaning tc"><span class="lang">繁</span>感冒了，一直咳個不停。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Panting, out of breath">🏃💨</span></div>
+      <div class="body">
+        <h3 class="word">はあはあ</h3>
+        <p class="romaji">haahaa</p>
+        <p class="example">走ったので、はあはあしています。</p>
+        <p class="meaning"><span class="lang">EN</span>I am panting because I ran.</p>
+        <p class="meaning tc"><span class="lang">繁</span>因為跑步，喘得上氣不接下氣。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Stomach growling">🍙🔊</span></div>
+      <div class="body">
+        <h3 class="word">ぐうぐう</h3>
+        <p class="romaji">guuguu</p>
+        <p class="example">おなかがぐうぐう鳴っています。</p>
+        <p class="meaning"><span class="lang">EN</span>My stomach is growling.</p>
+        <p class="meaning tc"><span class="lang">繁</span>肚子咕嚕咕嚕叫。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Sleeping peacefully">👶💤</span></div>
+      <div class="body">
+        <h3 class="word">すやすや</h3>
+        <p class="romaji">suyasuya</p>
+        <p class="example">赤ちゃんがすやすや眠っています。</p>
+        <p class="meaning"><span class="lang">EN</span>The baby is sleeping peacefully.</p>
+        <p class="meaning tc"><span class="lang">繁</span>寶寶睡得很安穩。</p>
+      </div>
+    </article>
+    <article class="card theme-body">
+      <div class="pic"><span class="emoji" role="img" aria-label="Throat very dry">🥤🏜️</span></div>
+      <div class="body">
+        <h3 class="word">からから</h3>
+        <p class="romaji">karakara</p>
+        <p class="example">のどがからからです。水をください。</p>
+        <p class="meaning"><span class="lang">EN</span>My throat is very dry. Please give me some water.</p>
+        <p class="meaning tc"><span class="lang">繁</span>喉嚨乾得要命，請給我水。</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ============ 天気・自然 ============ -->
+<section id="sec-weather" aria-labelledby="h-weather">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">🌧️</span>
+    <h2 id="h-weather">天気・自然</h2>
+    <span class="sec-en">Weather &amp; Nature ｜ 天氣・自然</span>
+    <span class="count">12</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Clothes soaking wet in the rain">👕💦</span></div>
+      <div class="body">
+        <h3 class="word">びしょびしょ</h3>
+        <p class="romaji">bishobisho</p>
+        <p class="example">雨で服がびしょびしょです。</p>
+        <p class="meaning"><span class="lang">EN</span>My clothes are soaking wet from the rain.</p>
+        <p class="meaning tc"><span class="lang">繁</span>衣服被雨淋得全濕了。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Heavy rain pouring down">⛈️☔</span></div>
+      <div class="body">
+        <h3 class="word">ざあざあ</h3>
+        <p class="romaji">zaazaa</p>
+        <p class="example">雨がざあざあ降っています。</p>
+        <p class="meaning"><span class="lang">EN</span>The rain is pouring down.</p>
+        <p class="meaning tc"><span class="lang">繁</span>雨嘩啦嘩啦地下著。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Soft gentle rain">🌦️🌱</span></div>
+      <div class="body">
+        <h3 class="word">しとしと</h3>
+        <p class="romaji">shitoshito</p>
+        <p class="example">雨がしとしと降っています。</p>
+        <p class="meaning"><span class="lang">EN</span>A soft, steady rain is falling.</p>
+        <p class="meaning tc"><span class="lang">繁</span>細雨綿綿地下著。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Rain starting to fall in drops">🌂💧</span></div>
+      <div class="body">
+        <h3 class="word">ぽつぽつ</h3>
+        <p class="romaji">potsupotsu</p>
+        <p class="example">雨がぽつぽつ降ってきました。</p>
+        <p class="meaning"><span class="lang">EN</span>Raindrops have started to fall.</p>
+        <p class="meaning tc"><span class="lang">繁</span>雨開始一滴一滴落下來了。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Damp and humid">💧🍄</span></div>
+      <div class="body">
+        <h3 class="word">じめじめ</h3>
+        <p class="romaji">jimejime</p>
+        <p class="example">梅雨はじめじめして、洗濯物が乾きません。</p>
+        <p class="meaning"><span class="lang">EN</span>In the rainy season it is damp and laundry will not dry.</p>
+        <p class="meaning tc"><span class="lang">繁</span>梅雨季很潮濕，衣服晾不乾。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Hot and muggy">🥵💦</span></div>
+      <div class="body">
+        <h3 class="word">むしむし</h3>
+        <p class="romaji">mushimushi</p>
+        <p class="example">今日はむしむしして、暑いですね。</p>
+        <p class="meaning"><span class="lang">EN</span>It is hot and muggy today.</p>
+        <p class="meaning tc"><span class="lang">繁</span>今天又悶又熱。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Dry, clear and refreshing weather">☀️👕</span></div>
+      <div class="body">
+        <h3 class="word">からっと</h3>
+        <p class="romaji">karatto</p>
+        <p class="example">今日はからっと晴れています。</p>
+        <p class="meaning"><span class="lang">EN</span>It is dry, clear and sunny today.</p>
+        <p class="meaning tc"><span class="lang">繁</span>今天天氣乾爽晴朗。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Pleasantly cool">🍃🧊</span></div>
+      <div class="body">
+        <h3 class="word">ひんやり</h3>
+        <p class="romaji">hin'yari</p>
+        <p class="example">朝の空気がひんやりしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The morning air feels pleasantly cool.</p>
+        <p class="meaning tc"><span class="lang">繁</span>早晨的空氣涼涼的，很舒服。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Warm and sunny">☀️😊</span></div>
+      <div class="body">
+        <h3 class="word">ぽかぽか</h3>
+        <p class="romaji">pokapoka</p>
+        <p class="example">春の日差しがぽかぽかしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The spring sunshine feels warm.</p>
+        <p class="meaning tc"><span class="lang">繁</span>春天的陽光暖洋洋的。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Thunder rumbling">⛈️🔊</span></div>
+      <div class="body">
+        <h3 class="word">ごろごろ</h3>
+        <p class="romaji">gorogoro</p>
+        <p class="example">雷がごろごろ鳴っています。</p>
+        <p class="meaning"><span class="lang">EN</span>Thunder is rumbling.</p>
+        <p class="meaning tc"><span class="lang">繁</span>雷聲轟隆轟隆地響。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Wind howling strongly">🌬️🍂</span></div>
+      <div class="body">
+        <h3 class="word">びゅうびゅう</h3>
+        <p class="romaji">byuubyuu</p>
+        <p class="example">風がびゅうびゅう吹いています。</p>
+        <p class="meaning"><span class="lang">EN</span>The wind is howling strongly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>風呼呼地吹著。</p>
+      </div>
+    </article>
+    <article class="card theme-weather">
+      <div class="pic"><span class="emoji" role="img" aria-label="Snow fluttering down lightly">❄️🌨️</span></div>
+      <div class="body">
+        <h3 class="word">ちらちら</h3>
+        <p class="romaji">chirachira</p>
+        <p class="example">雪がちらちら降っています。</p>
+        <p class="meaning"><span class="lang">EN</span>Snow is fluttering down lightly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>細雪輕輕飄落。</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ============ 食べ物・食感 ============ -->
+<section id="sec-food" aria-labelledby="h-food">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">🍰</span>
+    <h2 id="h-food">食べ物・食感</h2>
+    <span class="sec-en">Food &amp; Texture ｜ 食物・口感</span>
+    <span class="count">14</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Fluffy soft cake like a cloud">🍰☁️</span></div>
+      <div class="body">
+        <h3 class="word">ふわふわ</h3>
+        <p class="romaji">fuwafuwa</p>
+        <p class="example">このケーキはふわふわです。</p>
+        <p class="meaning"><span class="lang">EN</span>This cake is fluffy, soft and light.</p>
+        <p class="meaning tc"><span class="lang">繁</span>這個蛋糕鬆鬆軟軟的。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Eating a rice ball eagerly">🍙😋</span></div>
+      <div class="body">
+        <h3 class="word">ぱくぱく</h3>
+        <p class="romaji">pakupaku</p>
+        <p class="example">ご飯をぱくぱく食べています。</p>
+        <p class="meaning"><span class="lang">EN</span>Eating heartily, bite after bite.</p>
+        <p class="meaning tc"><span class="lang">繁</span>大口大口地吃飯。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Gulping down a drink">🥛💦</span></div>
+      <div class="body">
+        <h3 class="word">ごくごく</h3>
+        <p class="romaji">gokugoku</p>
+        <p class="example">水をごくごく飲んでいます。</p>
+        <p class="meaning"><span class="lang">EN</span>Gulping down water.</p>
+        <p class="meaning tc"><span class="lang">繁</span>咕嚕咕嚕地喝水。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Chewy springy bread and mochi">🍞🍡</span></div>
+      <div class="body">
+        <h3 class="word">もちもち</h3>
+        <p class="romaji">mochimochi</p>
+        <p class="example">このパンはもちもちしています。</p>
+        <p class="meaning"><span class="lang">EN</span>This bread is chewy and springy.</p>
+        <p class="meaning tc"><span class="lang">繁</span>這個麵包Q彈有嚼勁。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Crisp crunchy fries">🍟✨</span></div>
+      <div class="body">
+        <h3 class="word">かりかり</h3>
+        <p class="romaji">karikari</p>
+        <p class="example">かりかりのポテトが好きです。</p>
+        <p class="meaning"><span class="lang">EN</span>I like crisp, crunchy fries.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我喜歡脆脆的薯條。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Melted gooey cheese">🧀🔥</span></div>
+      <div class="body">
+        <h3 class="word">とろとろ</h3>
+        <p class="romaji">torotoro</p>
+        <p class="example">チーズがとろとろです。</p>
+        <p class="meaning"><span class="lang">EN</span>The cheese is melted and gooey.</p>
+        <p class="meaning tc"><span class="lang">繁</span>起司融化得軟軟黏黏的。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Light and crisp pastry">🥐✨</span></div>
+      <div class="body">
+        <h3 class="word">さくさく</h3>
+        <p class="romaji">sakusaku</p>
+        <p class="example">このクッキーはさくさくしています。</p>
+        <p class="meaning"><span class="lang">EN</span>These cookies are light and crisp.</p>
+        <p class="meaning tc"><span class="lang">繁</span>這個餅乾酥酥脆脆的。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Crisp fresh vegetables">🥬🥗</span></div>
+      <div class="body">
+        <h3 class="word">しゃきしゃき</h3>
+        <p class="romaji">shakishaki</p>
+        <p class="example">レタスがしゃきしゃきしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The lettuce is crisp and fresh.</p>
+        <p class="meaning tc"><span class="lang">繁</span>生菜脆脆的，很新鮮。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Springy plump shrimp">🍤✨</span></div>
+      <div class="body">
+        <h3 class="word">ぷりぷり</h3>
+        <p class="romaji">puripuri</p>
+        <p class="example">エビがぷりぷりしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The shrimp is plump and springy.</p>
+        <p class="meaning tc"><span class="lang">繁</span>蝦子彈牙又飽滿。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Sticky natto">🍚🫘</span></div>
+      <div class="body">
+        <h3 class="word">ねばねば</h3>
+        <p class="romaji">nebaneba</p>
+        <p class="example">納豆はねばねばしています。</p>
+        <p class="meaning"><span class="lang">EN</span>Natto is sticky and stringy.</p>
+        <p class="meaning tc"><span class="lang">繁</span>納豆黏黏的，會牽絲。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Piping hot food">🍜♨️</span></div>
+      <div class="body">
+        <h3 class="word">あつあつ</h3>
+        <p class="romaji">atsuatsu</p>
+        <p class="example">あつあつのラーメンを食べました。</p>
+        <p class="meaning"><span class="lang">EN</span>I ate piping-hot ramen.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我吃了熱騰騰的拉麵。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Rich, heavy flavour">🍜🧈</span></div>
+      <div class="body">
+        <h3 class="word">こってり</h3>
+        <p class="romaji">kotteri</p>
+        <p class="example">こってりしたラーメンが好きです。</p>
+        <p class="meaning"><span class="lang">EN</span>I like rich, heavy-flavoured ramen.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我喜歡濃郁重口味的拉麵。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Light, mild flavour">🍵🥗</span></div>
+      <div class="body">
+        <h3 class="word">あっさり</h3>
+        <p class="romaji">assari</p>
+        <p class="example">あっさりした味が好きです。</p>
+        <p class="meaning"><span class="lang">EN</span>I like light, mild flavours.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我喜歡清淡的口味。</p>
+      </div>
+    </article>
+    <article class="card theme-food">
+      <div class="pic"><span class="emoji" role="img" aria-label="Eating something up in no time">🍰😋</span></div>
+      <div class="body">
+        <h3 class="word">ぺろり</h3>
+        <p class="romaji">perori</p>
+        <p class="example">ケーキをぺろりと食べました。</p>
+        <p class="meaning"><span class="lang">EN</span>I ate the cake up in no time.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我一下子就把蛋糕吃光了。</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ============ 音 ============ -->
+<section id="sec-sound" aria-labelledby="h-sound">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">🔊</span>
+    <h2 id="h-sound">音</h2>
+    <span class="sec-en">Sounds ｜ 聲音</span>
+    <span class="count">12</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Dog barking">🐶🔊</span></div>
+      <div class="body">
+        <h3 class="word">わんわん</h3>
+        <p class="romaji">wanwan</p>
+        <p class="example">犬がわんわん吠えています。</p>
+        <p class="meaning"><span class="lang">EN</span>The dog is barking.</p>
+        <p class="meaning tc"><span class="lang">繁</span>狗汪汪地叫著。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Cat meowing">🐱🎵</span></div>
+      <div class="body">
+        <h3 class="word">にゃあにゃあ</h3>
+        <p class="romaji">nyaanyaa</p>
+        <p class="example">猫がにゃあにゃあ鳴いています。</p>
+        <p class="meaning"><span class="lang">EN</span>The cat is meowing.</p>
+        <p class="meaning tc"><span class="lang">繁</span>貓喵喵地叫著。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Chicks chirping">🐣🎵</span></div>
+      <div class="body">
+        <h3 class="word">ぴよぴよ</h3>
+        <p class="romaji">piyopiyo</p>
+        <p class="example">ひよこがぴよぴよ鳴いています。</p>
+        <p class="meaning"><span class="lang">EN</span>The chicks are chirping.</p>
+        <p class="meaning tc"><span class="lang">繁</span>小雞嘰嘰叫著。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Bell ringing clearly">🔔🎐</span></div>
+      <div class="body">
+        <h3 class="word">りんりん</h3>
+        <p class="romaji">rinrin</p>
+        <p class="example">鈴がりんりん鳴っています。</p>
+        <p class="meaning"><span class="lang">EN</span>The bell is ringing clearly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>鈴鐺叮鈴叮鈴地響。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Knocking on a door">🚪✊</span></div>
+      <div class="body">
+        <h3 class="word">とんとん</h3>
+        <p class="romaji">tonton</p>
+        <p class="example">ドアをとんとんとたたきました。</p>
+        <p class="meaning"><span class="lang">EN</span>I knocked on the door.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我敲了敲門。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Clapping hands">👏👏</span></div>
+      <div class="body">
+        <h3 class="word">ぱちぱち</h3>
+        <p class="romaji">pachipachi</p>
+        <p class="example">みんなでぱちぱち拍手しました。</p>
+        <p class="meaning"><span class="lang">EN</span>Everyone clapped their hands.</p>
+        <p class="meaning tc"><span class="lang">繁</span>大家一起拍手。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Noisy crowd chattering">🧑‍🤝‍🧑🔊</span></div>
+      <div class="body">
+        <h3 class="word">がやがや</h3>
+        <p class="romaji">gayagaya</p>
+        <p class="example">教室ががやがやしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The classroom is noisy with chatter.</p>
+        <p class="meaning tc"><span class="lang">繁</span>教室裡吵吵鬧鬧的。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Complete silence">🤫🏫</span></div>
+      <div class="body">
+        <h3 class="word">しーん</h3>
+        <p class="romaji">shiin</p>
+        <p class="example">教室がしーんとしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The classroom is completely silent.</p>
+        <p class="meaning tc"><span class="lang">繁</span>教室裡鴉雀無聲。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Crowd murmuring, rustling">👥🌿</span></div>
+      <div class="body">
+        <h3 class="word">ざわざわ</h3>
+        <p class="romaji">zawazawa</p>
+        <p class="example">会場がざわざわしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The hall is filled with murmuring.</p>
+        <p class="meaning tc"><span class="lang">繁</span>會場裡人聲嘈雜。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Bee buzzing">🐝🌼</span></div>
+      <div class="body">
+        <h3 class="word">ぶんぶん</h3>
+        <p class="romaji">bunbun</p>
+        <p class="example">蜂がぶんぶん飛んでいます。</p>
+        <p class="meaning"><span class="lang">EN</span>A bee is buzzing around.</p>
+        <p class="meaning tc"><span class="lang">繁</span>蜜蜂嗡嗡地飛著。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Kettle whistling">🫖🔊</span></div>
+      <div class="body">
+        <h3 class="word">ぴーぴー</h3>
+        <p class="romaji">piipii</p>
+        <p class="example">やかんがぴーぴー鳴っています。</p>
+        <p class="meaning"><span class="lang">EN</span>The kettle is whistling.</p>
+        <p class="meaning tc"><span class="lang">繁</span>水壺嗶嗶地叫著。</p>
+      </div>
+    </article>
+    <article class="card theme-sound">
+      <div class="pic"><span class="emoji" role="img" aria-label="Loud bang, boom">💥🎆</span></div>
+      <div class="body">
+        <h3 class="word">どかん</h3>
+        <p class="romaji">dokan</p>
+        <p class="example">花火がどかんと上がりました。</p>
+        <p class="meaning"><span class="lang">EN</span>The fireworks went up with a boom.</p>
+        <p class="meaning tc"><span class="lang">繁</span>煙火砰地一聲升上天空。</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ============ 動き・様子 ============ -->
+<section id="sec-move" aria-labelledby="h-move">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">🏃</span>
+    <h2 id="h-move">動き・様子</h2>
+    <span class="sec-en">Movement &amp; State ｜ 動作・樣子</span>
+    <span class="count">12</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Busy rushing around">🏃💨</span></div>
+      <div class="body">
+        <h3 class="word">ばたばた</h3>
+        <p class="romaji">batabata</p>
+        <p class="example">今日は朝からばたばたしています。</p>
+        <p class="meaning"><span class="lang">EN</span>I have been busy rushing around since morning.</p>
+        <p class="meaning tc"><span class="lang">繁</span>今天從早上就忙得團團轉。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Progress going up more and more">📈🚀</span></div>
+      <div class="body">
+        <h3 class="word">どんどん</h3>
+        <p class="romaji">dondon</p>
+        <p class="example">日本語がどんどん上手になっています。</p>
+        <p class="meaning"><span class="lang">EN</span>My Japanese is getting better and better.</p>
+        <p class="meaning tc"><span class="lang">繁</span>日語越來越進步了。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Slowly, taking one&#x27;s time">🐢🍵</span></div>
+      <div class="body">
+        <h3 class="word">ゆっくり</h3>
+        <p class="romaji">yukkuri</p>
+        <p class="example">ゆっくり話してください。</p>
+        <p class="meaning"><span class="lang">EN</span>Please speak slowly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>請慢慢說。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Quickly, without delay">🏃‍♂️⏰</span></div>
+      <div class="body">
+        <h3 class="word">さっさと</h3>
+        <p class="romaji">sassato</p>
+        <p class="example">宿題をさっさと終わらせました。</p>
+        <p class="meaning"><span class="lang">EN</span>I finished my homework quickly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我很快就把作業做完了。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Leisurely, relaxed">🌳😌</span></div>
+      <div class="body">
+        <h3 class="word">のんびり</h3>
+        <p class="romaji">nonbiri</p>
+        <p class="example">休みの日は家でのんびりします。</p>
+        <p class="meaning"><span class="lang">EN</span>On my day off, I relax at home.</p>
+        <p class="meaning tc"><span class="lang">繁</span>放假時我在家悠閒地休息。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Wandering around">🚶❓</span></div>
+      <div class="body">
+        <h3 class="word">うろうろ</h3>
+        <p class="romaji">urouro</p>
+        <p class="example">駅の中でうろうろしてしまいました。</p>
+        <p class="meaning"><span class="lang">EN</span>I wandered around inside the station.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我在車站裡走來走去，找不到路。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Looking around restlessly">👀🔍</span></div>
+      <div class="body">
+        <h3 class="word">きょろきょろ</h3>
+        <p class="romaji">kyorokyoro</p>
+        <p class="example">彼はきょろきょろ辺りを見ています。</p>
+        <p class="meaning"><span class="lang">EN</span>He is looking around restlessly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他東張西望地看著四周。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Going round and round">🌀🎡</span></div>
+      <div class="body">
+        <h3 class="word">ぐるぐる</h3>
+        <p class="romaji">guruguru</p>
+        <p class="example">目が回って、頭がぐるぐるします。</p>
+        <p class="meaning"><span class="lang">EN</span>I feel dizzy; my head is spinning.</p>
+        <p class="meaning tc"><span class="lang">繁</span>頭暈暈的，感覺天旋地轉。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Toddler toddling">👶👣</span></div>
+      <div class="body">
+        <h3 class="word">よちよち</h3>
+        <p class="romaji">yochiyochi</p>
+        <p class="example">赤ちゃんがよちよち歩いています。</p>
+        <p class="meaning"><span class="lang">EN</span>The baby is toddling along.</p>
+        <p class="meaning tc"><span class="lang">繁</span>寶寶搖搖晃晃地走著。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Walking briskly">🚶‍♂️💨</span></div>
+      <div class="body">
+        <h3 class="word">すたすた</h3>
+        <p class="romaji">sutasuta</p>
+        <p class="example">彼はすたすた歩いて行きました。</p>
+        <p class="meaning"><span class="lang">EN</span>He walked away briskly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他大步流星地走開了。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Trudging along dejectedly">🚶‍♂️🌧️</span></div>
+      <div class="body">
+        <h3 class="word">とぼとぼ</h3>
+        <p class="romaji">tobotobo</p>
+        <p class="example">彼はとぼとぼ家へ帰りました。</p>
+        <p class="meaning"><span class="lang">EN</span>He trudged home dejectedly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他垂頭喪氣地走回家。</p>
+      </div>
+    </article>
+    <article class="card theme-move">
+      <div class="pic"><span class="emoji" role="img" aria-label="Hopping and jumping">🐰⬆️</span></div>
+      <div class="body">
+        <h3 class="word">ぴょんぴょん</h3>
+        <p class="romaji">pyonpyon</p>
+        <p class="example">うさぎがぴょんぴょん跳んでいます。</p>
+        <p class="meaning"><span class="lang">EN</span>The rabbit is hopping around.</p>
+        <p class="meaning tc"><span class="lang">繁</span>兔子蹦蹦跳跳的。</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ============ 光・見た目・手ざわり ============ -->
+<section id="sec-look" aria-labelledby="h-look">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">✨</span>
+    <h2 id="h-look">光・見た目・手ざわり</h2>
+    <span class="sec-en">Light, Looks &amp; Touch ｜ 光・外觀・觸感</span>
+    <span class="count">12</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Stars sparkling and twinkling">⭐✨</span></div>
+      <div class="body">
+        <h3 class="word">きらきら</h3>
+        <p class="romaji">kirakira</p>
+        <p class="example">星がきらきら光っています。</p>
+        <p class="meaning"><span class="lang">EN</span>The stars are sparkling / twinkling.</p>
+        <p class="meaning tc"><span class="lang">繁</span>星星閃閃發亮。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Shoes polished and shiny">👞✨</span></div>
+      <div class="body">
+        <h3 class="word">ぴかぴか</h3>
+        <p class="romaji">pikapika</p>
+        <p class="example">靴がぴかぴかです。</p>
+        <p class="meaning"><span class="lang">EN</span>The shoes are shiny and polished.</p>
+        <p class="meaning tc"><span class="lang">繁</span>鞋子擦得很亮，亮晶晶的。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Smooth slippery noodles">🍜🥢</span></div>
+      <div class="body">
+        <h3 class="word">つるつる</h3>
+        <p class="romaji">tsurutsuru</p>
+        <p class="example">麺がつるつるしています。</p>
+        <p class="meaning"><span class="lang">EN</span>The noodles are smooth and slippery.</p>
+        <p class="meaning tc"><span class="lang">繁</span>麵條滑溜溜的。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Sun glaring fiercely">☀️🥵</span></div>
+      <div class="body">
+        <h3 class="word">ぎらぎら</h3>
+        <p class="romaji">giragira</p>
+        <p class="example">太陽がぎらぎら照っています。</p>
+        <p class="meaning"><span class="lang">EN</span>The sun is glaring fiercely.</p>
+        <p class="meaning tc"><span class="lang">繁</span>太陽火辣辣地照著。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Suddenly brightening">💡😊</span></div>
+      <div class="body">
+        <h3 class="word">ぱっと</h3>
+        <p class="romaji">patto</p>
+        <p class="example">電気をつけると、部屋がぱっと明るくなりました。</p>
+        <p class="meaning"><span class="lang">EN</span>When I turned on the light, the room suddenly brightened.</p>
+        <p class="meaning tc"><span class="lang">繁</span>一開燈，房間突然亮了起來。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Glossy shiny hair">💇‍♀️✨</span></div>
+      <div class="body">
+        <h3 class="word">つやつや</h3>
+        <p class="romaji">tsuyatsuya</p>
+        <p class="example">髪がつやつやしています。</p>
+        <p class="meaning"><span class="lang">EN</span>Her hair is glossy and shiny.</p>
+        <p class="meaning tc"><span class="lang">繁</span>頭髮烏亮有光澤。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Smooth silky hair">💇‍♀️🌿</span></div>
+      <div class="body">
+        <h3 class="word">さらさら</h3>
+        <p class="romaji">sarasara</p>
+        <p class="example">髪がさらさらで、気持ちいいです。</p>
+        <p class="meaning"><span class="lang">EN</span>Her hair is smooth and silky, and feels nice.</p>
+        <p class="meaning tc"><span class="lang">繁</span>頭髮柔順絲滑，摸起來很舒服。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Smooth soft skin">🧴✋</span></div>
+      <div class="body">
+        <h3 class="word">すべすべ</h3>
+        <p class="romaji">subesube</p>
+        <p class="example">肌がすべすべしています。</p>
+        <p class="meaning"><span class="lang">EN</span>Her skin is smooth and soft.</p>
+        <p class="meaning tc"><span class="lang">繁</span>皮膚光滑細嫩。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Rough, gritty texture">🪨✋</span></div>
+      <div class="body">
+        <h3 class="word">ざらざら</h3>
+        <p class="romaji">zarazara</p>
+        <p class="example">この石はざらざらしています。</p>
+        <p class="meaning"><span class="lang">EN</span>This stone feels rough and gritty.</p>
+        <p class="meaning tc"><span class="lang">繁</span>這塊石頭摸起來粗粗的。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Messy, unkempt hair">🪮😴</span></div>
+      <div class="body">
+        <h3 class="word">ぼさぼさ</h3>
+        <p class="romaji">bosabosa</p>
+        <p class="example">寝起きで髪がぼさぼさです。</p>
+        <p class="meaning"><span class="lang">EN</span>My hair is messy just after waking up.</p>
+        <p class="meaning tc"><span class="lang">繁</span>剛睡醒，頭髮亂蓬蓬的。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Crumpled paper">📄🗑️</span></div>
+      <div class="body">
+        <h3 class="word">くしゃくしゃ</h3>
+        <p class="romaji">kushakusha</p>
+        <p class="example">紙がくしゃくしゃになっています。</p>
+        <p class="meaning"><span class="lang">EN</span>The paper is all crumpled.</p>
+        <p class="meaning tc"><span class="lang">繁</span>紙變得皺巴巴的。</p>
+      </div>
+    </article>
+    <article class="card theme-look">
+      <div class="pic"><span class="emoji" role="img" aria-label="Train almost empty">🚃💺</span></div>
+      <div class="body">
+        <h3 class="word">がらがら</h3>
+        <p class="romaji">garagara</p>
+        <p class="example">電車ががらがらで、すぐ座れました。</p>
+        <p class="meaning"><span class="lang">EN</span>The train was almost empty, so I could sit down right away.</p>
+        <p class="meaning tc"><span class="lang">繁</span>電車空蕩蕩的，馬上就有位子坐。</p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ============ 話し方・態度 ============ -->
+<section id="sec-talk" aria-labelledby="h-talk">
+  <div class="sec-head">
+    <span class="sec-icon" aria-hidden="true">💬</span>
+    <h2 id="h-talk">話し方・態度</h2>
+    <span class="sec-en">Speaking &amp; Attitude ｜ 說話方式・態度</span>
+    <span class="count">12</span>
+  </div>
+  <div class="grid">
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Speaking a language fluently">🗣️🌏</span></div>
+      <div class="body">
+        <h3 class="word">ぺらぺら</h3>
+        <p class="romaji">perapera</p>
+        <p class="example">彼は日本語がぺらぺらです。</p>
+        <p class="meaning"><span class="lang">EN</span>He speaks Japanese fluently.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他日語說得很流利。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Speaking clearly and briskly">🎤😊</span></div>
+      <div class="body">
+        <h3 class="word">はきはき</h3>
+        <p class="romaji">hakihaki</p>
+        <p class="example">はきはきと答えてください。</p>
+        <p class="meaning"><span class="lang">EN</span>Please answer clearly and briskly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>請清楚俐落地回答。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Muttering quietly">🤫💬</span></div>
+      <div class="body">
+        <h3 class="word">ぼそぼそ</h3>
+        <p class="romaji">bosoboso</p>
+        <p class="example">彼はぼそぼそ話して、よく聞こえません。</p>
+        <p class="meaning"><span class="lang">EN</span>He mutters quietly, so I cannot hear him well.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他小聲嘀咕，聽不太清楚。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Chattering away">👭💬</span></div>
+      <div class="body">
+        <h3 class="word">ぺちゃくちゃ</h3>
+        <p class="romaji">pechakucha</p>
+        <p class="example">二人はぺちゃくちゃしゃべっています。</p>
+        <p class="meaning"><span class="lang">EN</span>The two of them are chattering away.</p>
+        <p class="meaning tc"><span class="lang">繁</span>兩個人嘰嘰喳喳地聊著天。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Grumbling, muttering complaints">😒💬</span></div>
+      <div class="body">
+        <h3 class="word">ぶつぶつ</h3>
+        <p class="romaji">butsubutsu</p>
+        <p class="example">彼はぶつぶつ文句を言っています。</p>
+        <p class="meaning"><span class="lang">EN</span>He is grumbling and complaining.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他嘟嘟囔囔地抱怨著。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Grinning foolishly">😅🤪</span></div>
+      <div class="body">
+        <h3 class="word">へらへら</h3>
+        <p class="romaji">herahera</p>
+        <p class="example">彼はへらへら笑っています。</p>
+        <p class="meaning"><span class="lang">EN</span>He is grinning foolishly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他傻笑著。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Grinning, smirking">😏💭</span></div>
+      <div class="body">
+        <h3 class="word">にやにや</h3>
+        <p class="romaji">niyaniya</p>
+        <p class="example">彼はにやにやしています。何かいいことがあったの？</p>
+        <p class="meaning"><span class="lang">EN</span>He is grinning. Did something good happen?</p>
+        <p class="meaning tc"><span class="lang">繁</span>他在偷笑，是不是有什麼好事？</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Staring at someone">👀👀</span></div>
+      <div class="body">
+        <h3 class="word">じろじろ</h3>
+        <p class="romaji">jirojiro</p>
+        <p class="example">人をじろじろ見るのは失礼です。</p>
+        <p class="meaning"><span class="lang">EN</span>It is rude to stare at people.</p>
+        <p class="meaning tc"><span class="lang">繁</span>盯著別人看很沒禮貌。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Glancing briefly">👀⏱️</span></div>
+      <div class="body">
+        <h3 class="word">ちらっと</h3>
+        <p class="romaji">chiratto</p>
+        <p class="example">時計をちらっと見ました。</p>
+        <p class="meaning"><span class="lang">EN</span>I glanced at the clock.</p>
+        <p class="meaning tc"><span class="lang">繁</span>我瞄了一眼時鐘。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Firmly and clearly">✋🚫</span></div>
+      <div class="body">
+        <h3 class="word">きっぱり</h3>
+        <p class="romaji">kippari</p>
+        <p class="example">彼はきっぱり断りました。</p>
+        <p class="meaning"><span class="lang">EN</span>He refused firmly and clearly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他果斷地拒絕了。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Clearly, distinctly">🔊✅</span></div>
+      <div class="body">
+        <h3 class="word">はっきり</h3>
+        <p class="romaji">hakkiri</p>
+        <p class="example">はっきり言ってください。</p>
+        <p class="meaning"><span class="lang">EN</span>Please say it clearly.</p>
+        <p class="meaning tc"><span class="lang">繁</span>請說清楚一點。</p>
+      </div>
+    </article>
+    <article class="card theme-talk">
+      <div class="pic"><span class="emoji" role="img" aria-label="Absent-minded, in a daze">😶‍🌫️💭</span></div>
+      <div class="body">
+        <h3 class="word">ぼんやり</h3>
+        <p class="romaji">bon&#x27;yari</p>
+        <p class="example">彼はぼんやり窓の外を見ています。</p>
+        <p class="meaning"><span class="lang">EN</span>He is staring out of the window in a daze.</p>
+        <p class="meaning tc"><span class="lang">繁</span>他呆呆地看著窗外。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <p>毎日少しずつ、声に出して練習しましょう。🎤<br>
+  Practice a little every day, out loud. ｜ 每天一點一點，大聲練習吧。</p>
+</footer>
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var pane = document.getElementById('content');       // right pane: the only scroller
+  var toc  = document.querySelector('.toc');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+  var byId = {};
+  links.forEach(function(a){ byId[a.getAttribute('href').slice(1)] = a; });
+  var current = null, lockUntil = 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function keepLinkVisible(a){
+    if (!a) return;
+    if (window.innerWidth < 768) {           // phone: slide the horizontal TOC bar
+      var ul = a.closest('ul');
+      if (ul) {
+        var target = ul.scrollLeft + (a.getBoundingClientRect().left - ul.getBoundingClientRect().left)
+                     - (ul.clientWidth - a.offsetWidth) / 2;
+        ul.scrollTo({left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth'});
+      }
+    } else if (toc) {                        // desktop: nudge TOC's own scroll if needed
+      var tr = toc.getBoundingClientRect(), ar = a.getBoundingClientRect();
+      if (ar.top < tr.top + 8) toc.scrollTop -= (tr.top + 8 - ar.top);
+      else if (ar.bottom > tr.bottom - 8) toc.scrollTop += (ar.bottom - (tr.bottom - 8));
+    }
+  }
+  function activate(id){
+    if (!byId[id] || id === current) { if (byId[id]) keepLinkVisible(byId[id]); return; }
+    current = id;
+    links.forEach(function(a){ a.classList.toggle('active', a === byId[id]); });
+    keepLinkVisible(byId[id]);
+  }
+  function goTo(id, smooth){
+    var sec = document.getElementById(id);
+    if (!sec || !pane) return;
+    var top = pane.scrollTop + (sec.getBoundingClientRect().top - pane.getBoundingClientRect().top) - 14;
+    lockUntil = Date.now() + 800;            // don't let passing sections steal the highlight
+    pane.scrollTo({top: Math.max(0, top), behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto'});
+    activate(id);
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();                   // never scroll the whole page / move the TOC
+      var id = a.getAttribute('href').slice(1);
+      goTo(id, true);
+      if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
+  if ('IntersectionObserver' in window && pane) {
+    var io = new IntersectionObserver(function(entries){
+      if (Date.now() < lockUntil) return;
+      entries.forEach(function(e){ if (e.isIntersecting) activate(e.target.id); });
+    }, {root: pane, rootMargin:'-12% 0px -72% 0px', threshold:0});
+    document.querySelectorAll('main section[id]').forEach(function(sec){ io.observe(sec); });
+  }
+  if (pane) {
+    var ticking = false;
+    pane.addEventListener('scroll', function(){   // last category wins at the very bottom
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        ticking = false;
+        if (Date.now() < lockUntil) return;
+        if (pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 4 && links.length)
+          activate(links[links.length - 1].getAttribute('href').slice(1));
+      });
+    }, {passive:true});
+  }
+  var startId = (location.hash || '').slice(1);
+  if (byId[startId]) { goTo(startId, false); }
+  else if (links.length) { activate(links[0].getAttribute('href').slice(1)); }
+})();
+</script>
+</body>
+</html>
