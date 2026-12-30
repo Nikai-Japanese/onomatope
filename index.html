@@ -581,11 +581,8 @@ function cardHTML(r, showCat){
       clearBtn.hidden = true;
       if (searching) exitSearch(false);
       goTo(id, true);
-      /* replaceState throws a SecurityError on file:// in some browsers;
-         updating the hash is cosmetic, so never let it break navigation. */
-      try {
-        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + id);
-      } catch (e) { /* ignore: file:// etc. */ }
+      /* No hash update: reloads must always start from the very top
+         (first category), never restore the last-viewed category. */
     });
   });
   if ('IntersectionObserver' in window) {
@@ -685,13 +682,28 @@ function cardHTML(r, showCat){
   window.addEventListener('resize', sizePlaceholders);
   window.addEventListener('beforeprint', function(){ if (!searching) renderAll(); });
 
-  /* ----- init: first category only, rest lazy ----- */
+  /* ----- init: always start at the very top (first category), even on
+     reload — no hash, scroll-position, or search restoration. Only the
+     first category renders now; the rest stay lazy. ----- */
+  if (window.history && 'scrollRestoration' in window.history)
+    window.history.scrollRestoration = 'manual';
+  /* Drop any leftover hash so it cannot pull the view down the page.
+     replaceState throws a SecurityError on file:// in some browsers;
+     removing the hash is cosmetic, so never let it break startup. */
+  try {
+    if (location.hash && window.history && window.history.replaceState)
+      window.history.replaceState(null, '', location.pathname + location.search);
+  } catch (e) { /* ignore: file:// etc. */ }
+  input.value = '';
+  clearBtn.hidden = true;
+  searching = false;
+  searchView.hidden = true;
+  catView.hidden = false;
   sizePlaceholders();
   renderCategory(0);
   defaultMeta();
-  var startId = (location.hash || '').slice(1);
-  if (byId[startId]) goTo(startId, false);
-  else if (links.length) activate(links[0].getAttribute('href').slice(1));
+  pane.scrollTop = 0;
+  if (links.length) activate(links[0].getAttribute('href').slice(1));
 })();
 </script>
 </body>
